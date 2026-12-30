@@ -3,113 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbf4e9">
-  <meta name="description" content="Una sorpresa de cumpleaños hecha con mucho cariño.">
-  <title>¡Feliz cumple! 🎂</title>
+  <meta name="theme-color" content="#f4e7d8">
+  <meta name="description" content="Una carta de cumpleaños hecha con mucho cariño.">
+  <title>Una carta para ti</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
-
-  <header class="topbar">
-    <a class="brand" href="#inicio" aria-label="Ir al inicio">un día muy tú <span>✳</span></a>
-    <div class="topbar-actions">
-      <button class="quiet-button" id="soundToggle" type="button" aria-pressed="false">
-        <span aria-hidden="true">♫</span> Sonidito: no
-      </button>
-      <button class="round-button" id="partyToggle" type="button" aria-label="Activar modo fiesta" aria-pressed="false">✺</button>
-    </div>
-  </header>
-
-  <main id="inicio">
-    <section class="hero page-width" aria-labelledby="birthday-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> hoy se celebra en grande</p>
-        <h1 id="birthday-title">Feliz<br><span>cumpleañoooooooosssss<i>!</i></span></h1>
-        <p class="hero-intro">Hoy todo va un poquito más lento, hay permiso para repetir pastel y la persona favorita del día eres tú.</p>
-        <div class="hero-actions">
-          <button class="button button-primary" id="celebrateButton" type="button">¡Que empiece la fiesta! <span aria-hidden="true">↗</span></button>
-          <a class="text-link" href="#brindis">Baja, hay más <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="tiny-note"><span class="tiny-note-star">✳</span><span>hecho con cariño (y pensando en ti)</span></div>
-      </div>
-
-      <div class="video-wrap">
-        <span class="sticker sticker-top">¡tu día!</span>
-        <span class="sticker sticker-side" aria-hidden="true">♡</span>
-        <div class="video-frame">
-          <video id="birthdayVideo" autoplay muted loop playsinline preload="metadata" aria-label="Un recuerdo especial para celebrar tu cumpleaños">
-            <source src="cM832a7k.mp4" type="video/mp4">
-            Tu navegador no puede reproducir este video.
-          </video>
-          <div class="video-caption"><span class="live-dot"></span> un recuerdito para volver a ver</div>
-          <button class="video-control" id="videoToggle" type="button" aria-label="Pausar video" aria-pressed="false">Ⅱ</button>
-        </div>
-        <span class="video-scribble">este momento merece replay ↗</span>
-      </div>
-    </section>
-
-    <div class="ticker" aria-label="Mensajes de cumpleaños">
-      <div class="ticker-track" aria-hidden="true">
-        <span>pastel primero</span><b>✳</b><span>abrazos después</span><b>♡</b><span>hoy se vale todo</span><b>✳</b>
-        <span>pastel primero</span><b>✳</b><span>abrazos después</span><b>♡</b><span>hoy se vale todo</span><b>✳</b>
-      </div>
+  <main class="letter-experience" id="letterExperience">
+    <div class="floating-sparkles" aria-hidden="true">
+      <span>✦</span><span>✧</span><span>✳</span><span>♡</span>
     </div>
 
-    <section class="brindis page-width" id="brindis" aria-labelledby="brindis-title">
-      <div class="section-heading">
-        <p class="eyebrow">un brindis por ti</p>
-        <h2 id="brindis-title">De esas personas<br>que hacen todo <em>más bonito.</em></h2>
-      </div>
+    <div class="letter-stage">
+      <article class="letter-paper" id="letterPaper" aria-labelledby="birthdayTitle" aria-hidden="true">
+        <div class="letter-paper__inner">
+          <header class="letter-heading">
+            <p class="letter-to">Para alguien muy especial <span aria-hidden="true">♡</span></p>
+            <span class="letter-stamp" aria-hidden="true">con<br>cariño</span>
+          </header>
 
-      <div class="message-card">
-        <span class="card-corner" aria-hidden="true">✳</span>
-        <p class="card-kicker">una cosa que quería decirte</p>
-        <p class="message-text" id="birthdayMessage" aria-live="polite">Gracias por todo: por estar, por escuchar y por hacer que hasta un día cualquiera termine siendo un buen recuerdo.</p>
-        <button class="text-link message-next" id="nextMessage" type="button">Otra cosita <span aria-hidden="true">↗</span></button>
-      </div>
-    </section>
+          <div class="letter-layout">
+            <section class="letter-message">
+              <p class="letter-date">En tu día especial</p>
+              <h1 id="birthdayTitle" tabindex="-1">¡Feliz cumpleaños!</h1>
+              <span class="letter-divider" aria-hidden="true">✳</span>
+              <p>Hoy quería regalarte algo sencillo, pero lleno de cariño: estas palabras para recordarte lo especial que eres.</p>
+              <p>Que este nuevo año te traiga días felices, sueños cumplidos y muchas razones para sonreír. Que nunca te falten los abrazos, las personas que te quieren y un buen pedazo de pastel.</p>
+              <p class="letter-signature">Con mucho cariño,<br><span>para ti ♥</span></p>
+            </section>
 
-    <section class="little-wishes page-width" aria-label="Pequeños deseos para hoy">
-      <p>para este nuevo año te deseo…</p>
-      <div class="wish-list">
-        <span>muchas risas</span><span>planes improvisados</span><span>gente bonita</span><span>un pastel gigante</span>
-      </div>
-    </section>
+            <figure class="letter-memory">
+              <div class="memory-frame">
+                <video id="birthdayVideo" muted loop playsinline preload="metadata" aria-label="Un recuerdo especial de cumpleaños">
+                  <source src="cM832a7k.mp4" type="video/mp4">
+                  Tu navegador no puede reproducir este video.
+                </video>
+                <span class="memory-caption">Un recuerdo para volver a ver</span>
+              </div>
+              <figcaption>Un pedacito bonito de este día.</figcaption>
+              <p class="video-status" id="videoStatus" aria-live="polite"></p>
+            </figure>
+          </div>
 
-    <section class="final-note page-width">
-      <div class="final-stamp" aria-hidden="true">un<br>abrazo<br>enorme <span>♡</span></div>
-      <div class="final-copy">
-        <p class="eyebrow">y una última cosita</p>
-        <h2>Que hoy te quieran<br><em>como tú quieres.</em></h2>
-        <p>Bueno, eso y que te toque el pedazo de pastel con más frosting.</p>
-        <div class="final-actions">
-          <button class="button button-primary" id="openNote" type="button">Abrir mi mensajito <span aria-hidden="true">♡</span></button>
-          <button class="button button-outline" id="copyMessage" type="button">Guardar felicitación <span aria-hidden="true">↗</span></button>
+          <footer class="letter-footer">
+            <span>Hecho pensando en ti</span>
+            <span aria-hidden="true">♥</span>
+          </footer>
         </div>
+      </article>
+
+      <div class="envelope" id="envelope">
+        <div class="envelope-back" aria-hidden="true"></div>
+        <div class="envelope-flap" aria-hidden="true"></div>
+        <button class="envelope-front" id="openLetter" type="button" aria-expanded="false" aria-controls="letterPaper">
+          <span class="envelope-label">Una carta para ti</span>
+          <span class="envelope-seal" aria-hidden="true">♥</span>
+          <span class="visually-hidden">Abrir carta de cumpleaños</span>
+        </button>
       </div>
-    </section>
+
+      <p class="opening-hint" id="openingHint">Toca el sello para abrir tu carta</p>
+    </div>
   </main>
-
-  <footer class="footer">
-    <span>con mucho cariño, para ti ♡</span>
-    <button class="cheers-button" id="cheersButton" type="button">Brindis <span aria-hidden="true">🥂</span> <span id="cheersCount">0</span></button>
-  </footer>
-
-  <dialog class="note-dialog" id="birthdayNote" aria-labelledby="note-title">
-    <button class="dialog-close" id="closeNote" type="button" aria-label="Cerrar mensaje">×</button>
-    <span class="dialog-sparkle" aria-hidden="true">✳</span>
-    <p class="eyebrow">abre cuando quieras</p>
-    <h2 id="note-title">Feliz vuelta al sol ♡</h2>
-    <p>Gracias por ser como eres y por todas esas cosas tuyas que hacen bien. Ojalá este año te traiga momentos que quieras guardar, personas que te abracen fuerte y razones para reírte hasta que te duela la panza.</p>
-    <p>Te quiero mucho. Ahora sí: pide un deseo y ve por ese pastel. 🎂</p>
-    <button class="button button-primary" id="noteCelebrate" type="button">¡Hecho! A celebrar <span aria-hidden="true">✳</span></button>
-  </dialog>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
