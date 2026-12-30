@@ -173,7 +173,12 @@ document.querySelector("#videoToggle").addEventListener("click", async (event) =
 });
 
 video.addEventListener("error", () => showToast("No se pudo cargar el video de cumpleaños."));
-video.play().catch(() => showToast("Toca el botón del video para verlo."));
+const startVideo = () => video.play().catch(() => showToast("Toca el botón del video para verlo."));
+if (video.readyState >= 1) {
+  startVideo();
+} else {
+  video.addEventListener("loadedmetadata", startVideo, { once: true });
+}
 
 document.querySelector("#cheersButton").addEventListener("click", (event) => {
   cheers += 1;
